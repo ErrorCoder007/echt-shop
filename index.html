@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHT — одяг з Німеччини</title>
+<meta name="claude:search" content="Прототип інтернет-магазину оригінального брендового одягу з Німеччини. Покупець переглядає каталог за категоріями для жінок, чоловіків і дітей, фільтрує товари в наявності чи під замовлення, рахує ціну товару за посиланням з німецького сайту і оформлює замовлення з кошика. Чорно-білий магазин з червоними цінниками знижок і намальованими речами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday shop: confident, clean, prices first
+   IDEA a German shop's hang-tag and parcel label: black tags, red sale stickers, a customs-style price breakdown
+   PICTURE catalogue of drawn garments on tinted cards; top band holds the link-to-price calculator as a parcel label
+   COLOUR white ground, near-black ink and bands, red #d4202a for discounts, yellow #f2c230 for "in Ukraine"
+   TYPE Manrope 800 display + Golos Text body (both Cyrillic)
+   LAYOUT laptop: title + steps left, calculator label right, then chips, filters, 4-column grid; phone: stacked, 2-column grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#131313,#f2f0eb);--mut:light-dark(#5f5f5f,#a9a6a0);--line:light-dark(#e3e1dc,#2e2d2b);--card:light-dark(#f5f4f1,#1c1c1b);--band:#131313;--bandink:#f4f2ee;--red:#d4202a;--yel:#f2c230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.price{font-family:Manrope,"Golos Text",sans-serif}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px;font-weight:800}
+h3{font-size:18px;margin:0 0 6px}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:var(--band);color:var(--bandink)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-block;width:14px;height:22px;background:linear-gradient(#131313 0 33%,var(--red) 0 66%,var(--yel) 0);border:1px solid #444}
+.logo small{font:500 13px "Golos Text";color:#bdbab3;letter-spacing:0}
+nav.top{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav.top a{text-decoration:none;font-size:15px;color:#d9d6cf}
+nav.top a:hover{color:#fff}
+.cartbtn{background:var(--yel);color:#131313;border:0;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px}
+.hero{background:var(--band);color:var(--bandink);padding-top:clamp(20px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero p.lead{font-size:17px;color:#d1cec7;max-width:34em;margin:0 0 24px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.steps li{border:1px solid #3a3936;border-radius:12px;padding:14px;font-size:15px;color:#d1cec7}
+.steps b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
+.label{background:#fbfaf6;color:#131313;border-radius:14px;padding:22px;position:relative;box-shadow:0 0 0 1px #000}
+.label:before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--band);box-shadow:inset 0 0 0 4px #fbfaf6}
+.label h3{font-size:20px}
+.label .sub{font-size:14px;color:#5f5f5f;margin:0 0 14px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.f label{display:block;font-size:14px;font-weight:500}
+.f input,.f select,.form input,.form select{width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid #c9c6bf;border-radius:8px;background:#fff;color:#131313;min-height:44px}
+.f .full{grid-column:1/-1}
+.sum{border-top:2px dashed #c9c6bf;margin-top:16px;padding-top:12px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:15px}
+.sum span:nth-child(even){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .tot{font:800 clamp(30px,4vw,40px)/1.1 Manrope,sans-serif;color:var(--red);white-space:nowrap}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:600;min-height:44px;background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.note{font-size:13px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;min-height:44px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 22px}
+.tools input,.tools select{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:44px}
+.tools input{flex:1 1 220px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:9px 14px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 18px}
+.card{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.pic{position:relative;border-radius:12px;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
+.pic svg{width:72%;height:78%}
+.card:hover .pic svg{transform:translateY(-4px)}
+.pic svg{transition:transform .25s}
+.tag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font:800 15px Manrope,sans-serif;padding:4px 9px;border-radius:6px}
+.av{position:absolute;right:10px;top:10px;font-size:13px;font-weight:600;padding:4px 9px;border-radius:6px;background:var(--yel);color:#131313}
+.av.de{background:#131313;color:#fff}
+.brand{font-size:13px;color:var(--mut);font-weight:600}
+.ttl{font-weight:500;line-height:1.3}
+.price{font-weight:800;font-size:19px;white-space:nowrap}
+.price s{font:400 14px "Golos Text";color:var(--mut);margin-left:6px}
+.sizes{font-size:13px;color:var(--mut)}
+.empty{padding:40px;text-align:center;border:1.5px dashed var(--line);border-radius:12px;grid-column:1/-1}
+.how{background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cols div{background:var(--bg);border-radius:12px;padding:18px}
+.cols svg{width:44px;height:44px;margin-bottom:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+footer{background:var(--band);color:#d1cec7}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:15px}
+footer b{color:#fff}
+.ov{position:fixed;inset:0;background:rgb(0 0 0/.55);z-index:40;display:none}
+.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.db{padding:16px 20px;overflow-y:auto;flex:1}
+.x{border:0;background:none;font-size:28px;width:44px;height:44px;line-height:1}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .mini{width:56px;height:64px;border-radius:8px;display:grid;place-items:center}
+.line .mini svg{width:80%;height:80%}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:32px;height:32px;border:1px solid var(--line);background:none;border-radius:6px}
+.form{display:grid;gap:10px;margin-top:16px}
+.form label{font-size:14px;font-weight:500}
+.form input,.form select{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.modal{position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border-radius:16px;display:none}
+.modal.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.modal .pic{border-radius:0;aspect-ratio:auto;min-height:340px}
+.mb{padding:24px;position:relative}
+.mb .x{position:absolute;right:8px;top:8px}
+.sz{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.sz button{min-width:48px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px}
+.sz button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}nav.top{display:none}.cartbtn{margin-left:auto}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.steps{grid-template-columns:1fr}.two,footer .wrap{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.modal.on{grid-template-columns:1fr}.modal .pic{min-height:240px}.f{grid-template-columns:1fr 1fr}.price{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+</defs></svg>
+
+<header><div class="bar">
+  <a class="logo" href="#top"><i></i>ECHT <small>одяг з Німеччини</small></a>
+  <nav class="top"><a href="#catalog">Каталог</a><a href="#calc">Замовити за посиланням</a><a href="#how">Як це працює</a><a href="#delivery">Доставка й оплата</a><a href="#contacts">Контакти</a></nav>
+  <button class="cartbtn" id="openCart">Кошик · <span id="cc">0</span></button>
+</div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Оригінальні бренди з Німеччини за цінами німецьких розпродажів</h1>
+    <p class="lead">Привозимо речі з офіційних магазинів Zara, H&amp;M, Mango, Adidas та інших. Частина вже чекає в Україні, решту викуповуємо під ваше замовлення.</p>
+    <ol class="steps">
+      <li><b>Оберіть річ</b>у каталозі або на німецькому сайті бренду</li>
+      <li><b>Дізнайтесь ціну</b>калькулятор одразу рахує її в гривнях з доставкою</li>
+      <li><b>Оформіть замовлення</b>менеджер підтвердить розмір і наявність</li>
+      <li><b>Отримайте на Новій пошті</b>з Німеччини зазвичай 10–14 днів</li>
+    </ol>
+  </div>
+  <form class="label" id="calc" autocomplete="off">
+    <h3>Замовити за посиланням</h3>
+    <p class="sub">Вставте посилання на річ з німецького сайту і її ціну в євро.</p>
+    <div class="f">
+      <label class="full">Посилання на товар<input id="cLink" type="url" placeholder="https://www.zara.com/de/de/..." inputmode="url"></label>
+      <label>Ціна на сайті, €<input id="cEur" type="number" min="0" step="0.01" value="39.95" inputmode="decimal"></label>
+      <label>Тип речі<select id="cW">
+        <option value="0.2">Футболка, топ (~0,2 кг)</option>
+        <option value="0.5" selected>Сукня, сорочка, джинси (~0,5 кг)</option>
+        <option value="0.8">Светр, худі (~0,8 кг)</option>
+        <option value="1.2">Взуття (~1,2 кг)</option>
+        <option value="1.6">Куртка, пальто (~1,6 кг)</option>
+      </select></label>
+      <label>Розмір<input id="cSize" placeholder="Напр. M або 38"></label>
+      <label>Кількість<input id="cQty" type="number" min="1" value="1" inputmode="numeric"></label>
+    </div>
+    <div class="sum" id="cSum" aria-live="polite"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn red" type="submit">Додати в кошик</button>
+    </div>
+    <p class="note" id="cNote" style="margin:10px 0 0">Курс, тариф доставки й комісія тут умовні, їх задасте ви.</p>
+  </form>
+</div></section>
+
+<section class="band" id="catalog"><div class="wrap">
+  <h2>Каталог</h2>
+  <div class="chips" id="cats" role="toolbar" aria-label="Категорії"></div>
+  <div class="tools">
+    <div class="seg" id="stock" role="group" aria-label="Наявність">
+      <button data-v="all" aria-pressed="true">Усі</button><button data-v="ua" aria-pressed="false">В наявності в Україні</button><button data-v="de" aria-pressed="false">Під замовлення</button>
+    </div>
+    <input id="q" type="search" placeholder="Пошук: бренд або річ" aria-label="Пошук">
+    <select id="brandSel" aria-label="Бренд"></select>
+    <select id="sort" aria-label="Сортування">
+      <option value="new">Спочатку нові</option><option value="cheap">Спочатку дешевші</option><option value="exp">Спочатку дорожчі</option><option value="disc">Найбільша знижка</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note" style="margin-top:18px">Товари, ціни й залишки на цій сторінці приклади для демонстрації магазину.</p>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap">
+  <h2>Як це працює</h2>
+  <div class="cols">
+    <div><svg viewBox="0 0 44 44"><rect x="4" y="10" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 18h36" stroke="var(--red)" stroke-width="2.5"/></svg><h3>Перевіряємо оригінальність</h3><p>Купуємо тільки в офіційних онлайн-магазинах брендів у Німеччині. На запит надішлемо чек.</p></div>
+    <div><svg viewBox="0 0 44 44"><path d="M6 30l8-16h16l8 16z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="22" cy="10" r="4" fill="var(--yel)"/></svg><h3>Підбираємо розмір</h3><p>Надсилаємо додаткові фото, відео й заміри речі. Пишіть менеджеру перед замовленням.</p></div>
+    <div><svg viewBox="0 0 44 44"><rect x="6" y="12" width="32" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 12l16 10 16-10" fill="none" stroke="var(--red)" stroke-width="2.5"/></svg><h3>Збираємо посилку</h3><p>Речі під замовлення приходять на наш склад у Німеччині та їдуть в Україну раз на тиждень.</p></div>
+    <div><svg viewBox="0 0 44 44"><circle cx="14" cy="32" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 26V12h22v14M26 18h8l6 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><h3>Відправляємо Новою поштою</h3><p>Речі з наявності відправляємо за 1–2 дні, під замовлення приблизно за 10–14 днів.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="delivery"><div class="wrap two">
+  <div>
+    <h2>Доставка й оплата</h2>
+    <p><b>Ціна під замовлення</b> складається з ціни на німецькому сайті, перерахованої в гривні, доставки за вагою та нашої комісії. Калькулятор вгорі рахує це автоматично.</p>
+    <p><b>Оплата:</b> передоплата за речі під замовлення, для речей з наявності можна накладений платіж. Онлайн-оплату карткою підключимо на наступному етапі.</p>
+    <p><b>Доставка по Україні:</b> Нова пошта, за тарифами перевізника.</p>
+  </div>
+  <div>
+    <h2>Питання</h2>
+    <details><summary>Чи можна повернути або обміняти річ?</summary><p>Річ з наявності можна обміняти протягом 14 днів, якщо вона без слідів носіння й з бирками. Речі під замовлення повертаються за правилами, які погодимо окремо.</p></details>
+    <details><summary>Чому ціна «+ вага»?</summary><p>Доставка з Німеччини рахується за кілограм, тому до ціни речі додається вартість її ваги. У речах з наявності доставка вже врахована.</p></details>
+    <details><summary>Як дізнатися заміри?</summary><p>Напишіть нам у Viber чи Telegram, надішлемо фото з сантиметром і відео речі.</p></details>
+    <details><summary>Скільки чекати замовлення?</summary><p>Зазвичай 10–14 днів від оплати до відділення Нової пошти.</p></details>
+  </div>
+</div></section>
+
+<footer class="band" id="contacts"><div class="wrap">
+  <div><span class="logo"><i></i>ECHT</span><p>Оригінальний брендовий одяг з Німеччини для всієї родини.</p></div>
+  <div><b>Зв'язатися</b><p>Viber і Telegram: +380 00 000 00 00<br>Щодня з 9:00 до 21:00</p></div>
+  <div><b>Покупцям</b><p><a href="#how">Як це працює</a><br><a href="#delivery">Доставка й оплата</a><br><a href="#calc">Замовити за посиланням</a></p></div>
+</div></footer>
+
+<div class="ov" id="ov"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"></div>
+<aside class="drawer" id="drawer" aria-label="Кошик">
+  <div class="dh"><h3 style="margin:0">Кошик</h3><button class="x" id="closeCart" aria-label="Закрити">×</button></div>
+  <div class="db" id="cartBody"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const RATE=48, KG=450, FEE=0.10; // умовні значення: курс €, доставка ₴/кг, комісія
+const CATS=[["all","Усі"],["w","Жінкам"],["m","Чоловікам"],["gs","Дівчатка 1,5–6 р."],["bs","Хлопчики 1,5–6 р."],["gb","Дівчатка 6–14+ р."],["bb","Хлопчики 6–14+ р."],["baby","Немовлята 0–18 міс."]];
+const P=[
+{id:1,t:"Вовняне пальто прямого крою",b:"Mango",cat:"w",g:"coat",c:"#b89a7a",p:3450,o:6900,s:["S","M","L"],st:"ua"},
+{id:2,t:"Сукня міді з драпіруванням",b:"Zara",cat:"w",g:"dress",c:"#7a1f2b",p:1290,o:2190,s:["XS","S","M"],st:"ua"},
+{id:3,t:"Светр оверсайз в рубчик",b:"H&M",cat:"w",g:"hoodie",c:"#d8cfc0",p:550,o:1549,s:["S","M","L","XL"],st:"ua"},
+{id:4,t:"Джинси wide leg",b:"Esprit",cat:"w",g:"jeans",c:"#5b7aa6",p:1150,o:1990,s:["26","28","30"],st:"de"},
+{id:5,t:"Кросівки шкіряні",b:"Adidas",cat:"w",g:"shoe",c:"#f0eee8",p:2690,o:4200,s:["37","38","39","40"],st:"de"},
+{id:6,t:"Пуховик з капюшоном",b:"Tom Tailor",cat:"m",g:"coat",c:"#2d3a2e",p:3890,o:6500,s:["M","L","XL"],st:"ua"},
+{id:7,t:"Худі з бавовни",b:"Puma",cat:"m",g:"hoodie",c:"#3b4a6b",p:990,o:1790,s:["M","L","XL","XXL"],st:"de"},
+{id:8,t:"Футболка базова, 2 шт.",b:"s.Oliver",cat:"m",g:"tee",c:"#ececec",p:640,o:990,s:["M","L","XL"],st:"ua"},
+{id:9,t:"Джинси slim fit",b:"Levi's",cat:"m",g:"jeans",c:"#2f4565",p:2190,o:3500,s:["31","32","33","34"],st:"de"},
+{id:10,t:"Сукня з тюлем",b:"Zara",cat:"gs",g:"dress",c:"#e7b7c3",p:690,o:1190,s:["98","104","110"],st:"ua"},
+{id:11,t:"Світшот з принтом",b:"H&M",cat:"gs",g:"hoodie",c:"#f2c230",p:420,o:799,s:["92","98","104","110"],st:"de"},
+{id:12,t:"Комбінезон утеплений",b:"Name it",cat:"bs",g:"coat",c:"#3f6a8a",p:1590,o:2790,s:["92","98","104"],st:"ua"},
+{id:13,t:"Футболка з машинкою",b:"H&M",cat:"bs",g:"tee",c:"#9cc3e4",p:260,o:449,s:["98","104","110","116"],st:"ua"},
+{id:14,t:"Куртка демісезонна",b:"Zara",cat:"gb",g:"coat",c:"#c46a7c",p:1490,o:2490,s:["128","134","140","152"],st:"de"},
+{id:15,t:"Джинси mom fit",b:"Mango Kids",cat:"gb",g:"jeans",c:"#8ea7c8",p:790,o:1290,s:["134","140","152"],st:"ua"},
+{id:16,t:"Худі спортивне",b:"Adidas",cat:"bb",g:"hoodie",c:"#262626",p:1190,o:1990,s:["140","152","164"],st:"de"},
+{id:17,t:"Кросівки",b:"Puma",cat:"bb",g:"shoe",c:"#d9e2ea",p:1390,o:2290,s:["33","34","35","36"],st:"ua"},
+{id:18,t:"Боді, набір 3 шт.",b:"H&M",cat:"baby",g:"body",c:"#f4e1cf",p:480,o:899,s:["56","62","68","74"],st:"ua"},
+{id:19,t:"Комбінезон в'язаний",b:"Zara",cat:"baby",g:"body",c:"#c9d8c2",p:690,o:1190,s:["62","68","74","80"],st:"de"},
+{id:20,t:"Сорочка лляна",b:"Mango",cat:"m",g:"tee",c:"#e9e1cf",p:1090,o:1990,s:["M","L"],st:"de"}
+];
+const SH={
+tee:'<path d="M60 30 85 22Q100 36 115 22L140 30 172 62 152 82 140 72V196H60V72L48 82 28 62Z"/>',
+hoodie:'<path d="M64 36 84 26Q100 18 116 26L136 36 166 150 148 156 136 92V198H64V92L52 156 34 150Z"/><path d="M84 26Q100 54 116 26" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3"/>',
+dress:'<path d="M80 22 92 26Q100 36 108 26L120 22 124 72 117 92 162 202H38L83 92 76 72Z"/>',
+jeans:'<path d="M60 22H140L146 202H108L100 84 92 202H54Z"/><path d="M60 36H140" stroke="#000" stroke-opacity=".25" stroke-width="3"/>',
+coat:'<path d="M64 30 86 22 100 40 114 22 136 30 164 170 146 174 136 100V210H64V100L54 174 36 170Z"/><path d="M100 40V210" stroke="#000" stroke-opacity=".28" stroke-width="3"/><g fill="#000" fill-opacity=".3"><circle cx="108" cy="80" r="4"/><circle cx="108" cy="120" r="4"/><circle cx="108" cy="160" r="4"/></g>',
+shoe:'<path d="M26 150Q34 108 78 110L110 96Q132 120 170 128Q186 134 184 160L26 162Z"/><rect x="22" y="160" width="166" height="16" rx="6" fill="#fff" stroke="#000" stroke-opacity=".2"/><path d="M84 112 96 132M98 106 110 126" stroke="#000" stroke-opacity=".3" stroke-width="3"/>',
+body:'<path d="M70 32 88 24Q100 36 112 24L130 32 152 58 136 70 130 62V140Q122 178 108 180H92Q78 178 70 140V62L64 70 48 58Z"/>'
+};
+const svg=(p,cls)=>`<svg viewBox="0 0 200 220" aria-hidden="true"><g fill="${p.c}" stroke="#000" stroke-opacity=".18" stroke-width="2">${SH[p.g]}</g><g fill="url(#sh)" stroke="none">${SH[p.g].match(/<path d="[^"]+"/)[0]}/></g></svg>`;
+const bg=c=>`background:color-mix(in srgb,${c} 18%,var(--card))`;
+const uah=n=>Math.round(n).toLocaleString('uk-UA')+' ₴';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let st={cat:'all',stock:'all',q:'',brand:'',sort:'new'};
+let cart=store.get('echt-cart',[]);
+
+$('cats').innerHTML=CATS.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
+const brands=[...new Set(P.map(p=>p.b))].sort();
+$('brandSel').innerHTML='<option value="">Усі бренди</option>'+brands.map(b=>`<option>${esc(b)}</option>`).join('');
+
+function render(){
+  let L=P.filter(p=>(st.cat==='all'||p.cat===st.cat)&&(st.stock==='all'||p.st===st.stock)&&(!st.brand||p.b===st.brand)&&(!st.q||(p.t+' '+p.b).toLowerCase().includes(st.q)));
+  const d=p=>1-p.p/p.o;
+  if(st.sort==='cheap')L.sort((a,b)=>a.p-b.p);else if(st.sort==='exp')L.sort((a,b)=>b.p-a.p);else if(st.sort==='disc')L.sort((a,b)=>d(b)-d(a));
+  $('grid').innerHTML=L.length?L.map(p=>`<button class="card" data-id="${p.id}">
+    <div class="pic" style="${bg(p.c)}">${svg(p)}<span class="tag">−${Math.round(d(p)*100)}%</span><span class="av ${p.st}">${p.st==='ua'?'В Україні':'Під замовлення'}</span></div>
+    <span class="brand">${esc(p.b)}</span><span class="ttl">${esc(p.t)}</span>
+    <span class="price">${uah(p.p)}${p.st==='de'?' <small style="font:500 13px Golos Text">+ вага</small>':''}<s>${uah(p.o)}</s></span>
+    <span class="sizes">Розміри: ${p.s.join(', ')}</span></button>`).join(''):'<div class="empty">Нічого не знайшли. Спробуйте іншу категорію або <a href="#calc">замовте річ за посиланням</a>.</div>';
+}
+function setPressed(box,attr,val){box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val))}
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.k;setPressed($('cats'),'k',st.cat);render()};
+$('stock').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.stock=b.dataset.v;setPressed($('stock'),'v',st.stock);render()};
+$('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();render()};
+$('brandSel').onchange=e=>{st.brand=e.target.value;render()};
+$('sort').onchange=e=>{st.sort=e.target.value;render()};
+
+// modal
+let cur=null,size=null;
+function openP(p){cur=p;size=null;const m=$('modal');
+  m.innerHTML=`<div class="pic" style="${bg(p.c)}">${svg(p)}<span class="tag">−${Math.round((1-p.p/p.o)*100)}%</span></div>
+  <div class="mb"><button class="x" data-close aria-label="Закрити">×</button><span class="brand">${esc(p.b)}</span><h2 id="mT" style="margin:4px 0 10px;font-size:28px">${esc(p.t)}</h2>
+  <div class="price" style="font-size:28px">${uah(p.p)}<s>${uah(p.o)}</s></div>
+  <p class="note">${p.st==='ua'?'В наявності в Україні, відправка за 1–2 дні. Доставка з Німеччини вже врахована.':'Під замовлення з Німеччини, 10–14 днів. До ціни додається доставка за вагою, менеджер назве точну суму.'}</p>
+  <b>Розмір</b><div class="sz" id="sz">${p.s.map(s=>`<button data-s="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" id="add">Додати в кошик</button></div>
+  <p class="note" style="margin-top:14px">Потрібні додаткові фото, відео чи заміри? Напишіть нам у Viber або Telegram.</p></div>`;
+  m.classList.add('on');$('ov').classList.add('on');
+  $('sz').onclick=e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;setPressed($('sz'),'s',size)};
+  $('add').onclick=()=>{if(!size){toast('Оберіть розмір');return}addItem({id:'p'+p.id,t:p.t,b:p.b,g:p.g,c:p.c,price:p.p,size,st:p.st});closeAll()};
+  m.querySelector('[data-close]').focus();
+}
+$('grid').onclick=e=>{const c=e.target.closest('.card');if(c&&!e.target.closest('a'))openP(P.find(p=>p.id==c.dataset.id))};
+$('modal').onclick=e=>{if(e.target.closest('[data-close]'))closeAll()};
+function closeAll(){$('modal').classList.remove('on');$('drawer').classList.remove('on');$('ov').classList.remove('on')}
+$('ov').onclick=closeAll;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+// calculator
+function calc(){const eur=Math.max(0,+$('cEur').value||0),w=+$('cW').value,q=Math.max(1,Math.round(+$('cQty').value||1));
+  const goods=eur*RATE*q,ship=w*KG*q,fee=goods*FEE;return{goods,ship,fee,tot:goods+ship+fee,q,eur,w}}
+function showCalc(){const r=calc();$('cSum').innerHTML=`<span>Ціна речі (${r.eur.toFixed(2)} € × ${RATE} ₴${r.q>1?' × '+r.q:''})</span><span>${uah(r.goods)}</span>
+  <span>Доставка з Німеччини (~${String(r.w*r.q).replace('.',',')} кг)</span><span>${uah(r.ship)}</span><span>Комісія сервісу ${FEE*100}%</span><span>${uah(r.fee)}</span>
+  <span style="align-self:end">Разом до сплати</span><span class="tot">${uah(r.tot)}</span>`}
+['cEur','cW','cQty'].forEach(i=>$(i).addEventListener('input',showCalc));showCalc();
+$('calc').onsubmit=e=>{e.preventDefault();const link=$('cLink').value.trim();
+  if(!/^https?:\/\/\S+\.\S+/.test(link)){toast('Вставте посилання на товар');$('cLink').focus();return}
+  const r=calc();let host='';try{host=new URL(link).hostname.replace(/^www\d?\./,'')}catch(x){}
+  addItem({id:'l'+Date.now(),t:'Річ за посиланням',b:host,link,g:'tee',c:'#bdbab3',price:Math.round(r.tot/r.q),size:$('cSize').value.trim()||'уточнити',st:'de',qty:r.q});
+  $('cLink').value='';};
+
+// cart
+function addItem(it){const ex=cart.find(x=>x.id===it.id&&x.size===it.size);if(ex)ex.qty+=it.qty||1;else cart.push({...it,qty:it.qty||1});save();toast('Додано в кошик')}
+function save(){store.set('echt-cart',cart);$('cc').textContent=cart.reduce((a,x)=>a+x.qty,0);drawCart()}
+function drawCart(){const tot=cart.reduce((a,x)=>a+x.price*x.qty,0);
+  $('cartBody').innerHTML=cart.length?cart.map((x,i)=>`<div class="line"><div class="mini" style="${bg(x.c)}">${svg(x)}</div>
+    <div><div class="brand">${esc(x.b)}</div><div class="ttl">${esc(x.t)}</div><div class="sizes">Розмір: ${esc(x.size)}${x.link?` · <a href="${esc(x.link)}" target="_blank" rel="noopener">посилання</a>`:''}</div>
+    <div class="qty"><button data-i="${i}" data-d="-1" aria-label="Менше">−</button><span>${x.qty}</span><button data-i="${i}" data-d="1" aria-label="Більше">+</button></div></div>
+    <div class="price" style="font-size:16px">${uah(x.price*x.qty)}</div></div>`).join('')+
+    `<div style="display:flex;justify-content:space-between;align-items:baseline;margin:16px 0"><b>Разом</b><span class="price" style="font-size:26px">${uah(tot)}</span></div>
+    ${cart.some(x=>x.st==='de')?'<p class="note">Для речей під замовлення доставка за вагою уточнюється менеджером.</p>':''}
+    <form class="form" id="order"><label>Ім'я та прізвище<input id="oName" required autocomplete="name"></label>
+    <label>Телефон<input id="oTel" type="tel" required placeholder="+380" autocomplete="tel"></label>
+    <label>Місто й відділення Нової пошти<input id="oNp" required placeholder="Київ, відділення №12"></label>
+    <label>Де вам зручно спілкуватись<select id="oMsg"><option>Viber</option><option>Telegram</option><option>Дзвінок</option></select></label>
+    <button class="btn red" type="submit">Оформити замовлення</button>
+    <p class="note">Це прототип: замовлення поки нікуди не надсилається, оплата не підключена.</p></form>`
+    :'<p>Кошик порожній.</p><p class="note">Оберіть річ у каталозі або додайте товар за посиланням з німецького сайту.</p>';
+  const f=$('order');if(f)f.onsubmit=e=>{e.preventDefault();
+    $('cartBody').innerHTML=`<h3>Дякуємо, ${esc($('oName').value.trim())}!</h3><p>Замовлення на ${uah(tot)} прийнято. Менеджер напише вам у ${esc($('oMsg').value)} протягом години, щоб підтвердити розміри й наявність.</p><p class="note">Демонстрація: дані нікуди не надіслано.</p><button class="btn" id="done">Повернутися до покупок</button>`;
+    cart=[];store.set('echt-cart',cart);$('cc').textContent=0;$('done').onclick=closeAll};
+}
+$('cartBody').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=cart[+b.dataset.i];x.qty+= +b.dataset.d;if(x.qty<1)cart.splice(+b.dataset.i,1);save()};
+$('openCart').onclick=()=>{drawCart();$('drawer').classList.add('on');$('ov').classList.add('on');$('closeCart').focus()};
+$('closeCart').onclick=closeAll;
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+render();save();
+}
+</script>
+</body>
+</html>
