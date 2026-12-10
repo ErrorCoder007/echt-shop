@@ -4,352 +4,322 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ECHT — одяг з Німеччини</title>
-<meta name="claude:search" content="Прототип інтернет-магазину оригінального брендового одягу з Німеччини. Покупець переглядає каталог за категоріями для жінок, чоловіків і дітей, фільтрує товари в наявності чи під замовлення, рахує ціну товару за посиланням з німецького сайту і оформлює замовлення з кошика. Чорно-білий магазин з червоними цінниками знижок і намальованими речами.">
+<meta name="claude:search" content="Інтернет-магазин оригінального одягу Zara і H&M з Німеччини, що вже є в наявності в Україні. Покупець переглядає каталог із фото для жінок, чоловіків, дітей і немовлят, шукає за назвою, обирає розмір і оформлює замовлення з кошика. Теплий бежевий магазин у стилі модного журналу з великим заголовком із засічками.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Golos+Text:wght@400;500&display=swap">
 <style>
-/* VOICE everyday shop: confident, clean, prices first
-   IDEA a German shop's hang-tag and parcel label: black tags, red sale stickers, a customs-style price breakdown
-   PICTURE catalogue of drawn garments on tinted cards; top band holds the link-to-price calculator as a parcel label
-   COLOUR white ground, near-black ink and bands, red #d4202a for discounts, yellow #f2c230 for "in Ukraine"
-   TYPE Manrope 800 display + Golos Text body (both Cyrillic)
-   LAYOUT laptop: title + steps left, calculator label right, then chips, filters, 4-column grid; phone: stacked, 2-column grid */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#131313,#f2f0eb);--mut:light-dark(#5f5f5f,#a9a6a0);--line:light-dark(#e3e1dc,#2e2d2b);--card:light-dark(#f5f4f1,#1c1c1b);--band:#131313;--bandink:#f4f2ee;--red:#d4202a;--yel:#f2c230}
+/* VOICE warm fashion magazine: calm, confident, product first
+   IDEA a printed lookbook spread: big serif headline beside one large picture, then the catalogue as a magazine grid
+   PICTURE the hero garment on a sand panel, then the catalogue itself
+   COLOUR warm sand ground, dark espresso ink, deeper sand panels, muted wine for sale prices
+   TYPE Playfair Display (headings, italic accent) + Golos Text (body), both Cyrillic
+   LAYOUT laptop: headline left, picture right, tabs, filters, 4-column grid; phone: stacked, 2-column grid */
+:root{color-scheme:light dark;--bg:light-dark(#f1ebe1,#1b1714);--ink:light-dark(#2b2420,#f0e8dc);--mut:light-dark(#6f6358,#a99c8e);--line:light-dark(#d9cfbf,#3a322b);--card:light-dark(#e6dccd,#26201b);--panel:light-dark(#d9c6ad,#2f2720);--acc:light-dark(#8e2f2a,#e08f84)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo,.price{font-family:Manrope,"Golos Text",sans-serif}
-h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;font-weight:800}
-h2{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px;font-weight:800}
-h3{font-size:18px;margin:0 0 6px}
-a{color:inherit}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo,.serif{font-family:"Playfair Display",Georgia,serif}
+h1,h2,h3{margin:0;font-weight:600}
+h1{font-size:clamp(38px,5.4vw,66px);line-height:1.03;letter-spacing:-.01em;text-wrap:balance;margin-bottom:20px}
+h1 i,h2 i{font-weight:500}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.1;margin-bottom:24px}
+h3{font-size:17px;font-weight:500;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header{position:sticky;top:0;z-index:20;background:var(--band);color:var(--bandink)}
-.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
-.logo{font-weight:800;font-size:26px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo i{display:inline-block;width:14px;height:22px;background:linear-gradient(#131313 0 33%,var(--red) 0 66%,var(--yel) 0);border:1px solid #444}
-.logo small{font:500 13px "Golos Text";color:#bdbab3;letter-spacing:0}
-nav.top{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
-nav.top a{text-decoration:none;font-size:15px;color:#d9d6cf}
-nav.top a:hover{color:#fff}
-.cartbtn{background:var(--yel);color:#131313;border:0;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px}
-.hero{background:var(--band);color:var(--bandink);padding-top:clamp(20px,3vw,40px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.hero p.lead{font-size:17px;color:#d1cec7;max-width:34em;margin:0 0 24px}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.steps li{border:1px solid #3a3936;border-radius:12px;padding:14px;font-size:15px;color:#d1cec7}
-.steps b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
-.label{background:#fbfaf6;color:#131313;border-radius:14px;padding:22px;position:relative;box-shadow:0 0 0 1px #000}
-.label:before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--band);box-shadow:inset 0 0 0 4px #fbfaf6}
-.label h3{font-size:20px}
-.label .sub{font-size:14px;color:#5f5f5f;margin:0 0 14px}
-.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
-.f label{display:block;font-size:14px;font-weight:500}
-.f input,.f select,.form input,.form select{width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid #c9c6bf;border-radius:8px;background:#fff;color:#131313;min-height:44px}
-.f .full{grid-column:1/-1}
-.sum{border-top:2px dashed #c9c6bf;margin-top:16px;padding-top:12px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:15px}
-.sum span:nth-child(even){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sum .tot{font:800 clamp(30px,4vw,40px)/1.1 Manrope,sans-serif;color:var(--red);white-space:nowrap}
-.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:600;min-height:44px;background:var(--ink);color:var(--bg)}
-.btn.red{background:var(--red);color:#fff}
-.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
-.note{font-size:13px;color:var(--mut)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.chips button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;min-height:44px;white-space:nowrap}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 22px}
-.tools input,.tools select{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:44px}
-.tools input{flex:1 1 220px}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:none;padding:9px 14px;min-height:44px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 18px}
-.card{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:6px}
-.pic{position:relative;border-radius:12px;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
-.pic svg{width:72%;height:78%}
-.card:hover .pic svg{transform:translateY(-4px)}
-.pic svg{transition:transform .25s}
-.tag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font:800 15px Manrope,sans-serif;padding:4px 9px;border-radius:6px}
-.av{position:absolute;right:10px;top:10px;font-size:13px;font-weight:600;padding:4px 9px;border-radius:6px;background:var(--yel);color:#131313}
-.av.de{background:#131313;color:#fff}
-.brand{font-size:13px;color:var(--mut);font-weight:600}
-.ttl{font-weight:500;line-height:1.3}
-.price{font-weight:800;font-size:19px;white-space:nowrap}
-.price s{font:400 14px "Golos Text";color:var(--mut);margin-left:6px}
-.sizes{font-size:13px;color:var(--mut)}
-.empty{padding:40px;text-align:center;border:1.5px dashed var(--line);border-radius:12px;grid-column:1/-1}
-.how{background:var(--card)}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.cols div{background:var(--bg);border-radius:12px;padding:18px}
-.cols svg{width:44px;height:44px;margin-bottom:8px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
-details{border-bottom:1px solid var(--line);padding:12px 0}
-summary{cursor:pointer;font-weight:600;min-height:28px}
-footer{background:var(--band);color:#d1cec7}
-footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:15px}
-footer b{color:#fff}
-.ov{position:fixed;inset:0;background:rgb(0 0 0/.55);z-index:40;display:none}
+.rule{border-top:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:28px;padding:0 max(5vw,16px);max-width:1340px;margin:0 auto;min-height:68px}
+.logo{font-size:28px;font-style:italic;font-weight:600;text-decoration:none}
+nav.top{display:flex;gap:24px;flex-wrap:wrap;margin-left:auto}
+nav.top a{text-decoration:none;font-size:15px;color:var(--mut)}
+nav.top a:hover{color:var(--ink)}
+.cartbtn{background:none;border:0;padding:10px 0;min-height:44px;font-size:15px;font-weight:500}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero p{color:var(--mut);font-size:18px;max-width:28em;margin-bottom:28px}
+.cta{display:inline-block;background:var(--ink);color:var(--bg);padding:14px 30px;border-radius:40px;text-decoration:none;font-weight:500}
+.big{background:var(--panel);aspect-ratio:4/3;border-radius:4px;display:grid;place-items:center;overflow:hidden}
+.big svg{height:86%;width:auto}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;font-size:14px;color:var(--mut)}
+.facts b{display:block;font:500 22px "Playfair Display",serif;color:var(--ink)}
+.cats{display:flex;gap:26px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.cats button{flex:none;background:none;border:0;border-bottom:1.5px solid transparent;margin-bottom:-1px;padding:12px 0;min-height:44px;white-space:nowrap;color:var(--mut);font-size:15px}
+.cats button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:18px 0 34px}
+.tools input,.tools select{border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;min-height:44px;font-size:15px;border-radius:0}
+.tools input{flex:1 1 200px}
+.seg{display:flex;gap:20px}
+.seg button{background:none;border:0;padding:8px 0;min-height:44px;font-size:15px;color:var(--mut)}
+.seg button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:40px 20px}
+.card{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:3px}
+.pic{position:relative;background:var(--card);aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;margin-bottom:10px;border-radius:2px}
+.pic svg{width:62%;height:70%;transition:transform .35s}
+.card:hover .pic svg{transform:scale(1.04)}
+.av{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mut)}
+.brand{font-size:13px;color:var(--mut)}
+.ttl{font:500 18px/1.25 "Playfair Display",serif}
+.price{font-weight:500;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price s{font-weight:400;color:var(--mut);margin-left:8px}
+.price .sale{color:var(--acc)}
+.price small{font-weight:400;color:var(--mut);font-size:13px}
+.empty{padding:48px 0;color:var(--mut);grid-column:1/-1}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.cols h3{font:500 21px "Playfair Display",serif}
+.cols p,.two p{color:var(--mut);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,96px)}
+.two b{color:var(--ink);font-weight:500}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--mut)}details[open] summary:after{content:"−"}
+details p{margin:10px 0 0}
+footer{background:var(--card)}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:14px;color:var(--mut)}
+footer b{color:var(--ink);font-weight:500;display:block;margin-bottom:6px}
+footer .logo{display:block;margin-bottom:6px;color:var(--ink)}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.ov{position:fixed;inset:0;background:rgb(30 20 10/.4);z-index:40;display:none}
 .ov.on{display:block}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
 .drawer.on{transform:none}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
-.db{padding:16px 20px;overflow-y:auto;flex:1}
-.x{border:0;background:none;font-size:28px;width:44px;height:44px;line-height:1}
-.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.line .mini{width:56px;height:64px;border-radius:8px;display:grid;place-items:center}
-.line .mini svg{width:80%;height:80%}
-.qty{display:flex;align-items:center;gap:4px}
-.qty button{width:32px;height:32px;border:1px solid var(--line);background:none;border-radius:6px}
-.form{display:grid;gap:10px;margin-top:16px}
-.form label{font-size:14px;font-weight:500}
-.form input,.form select{background:var(--bg);color:var(--ink);border-color:var(--line)}
-.modal{position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border-radius:16px;display:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:26px;margin:0}
+.db{padding:8px 24px 24px;overflow-y:auto;flex:1}
+.x{border:0;background:none;font-size:26px;width:44px;height:44px;line-height:1;font-weight:300}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.line .mini{width:64px;height:80px;background:var(--card);display:grid;place-items:center}
+.line .mini svg{width:75%;height:75%}
+.line .ttl{font-size:16px}
+.qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qty button{width:32px;height:32px;border:1px solid var(--line);background:none;border-radius:50%}
+.form{display:grid;gap:14px;margin-top:20px}
+.form label{display:block;font-size:13px;color:var(--mut)}
+.form input,.form select{display:block;width:100%;margin-top:2px;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);min-height:44px}
+.form input:focus,.form select:focus{border-color:var(--ink);outline:0}
+.btn{border:0;background:var(--ink);color:var(--bg);padding:13px 28px;min-height:48px;font-weight:500;border-radius:40px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.note{font-size:13px;color:var(--mut)}
+.modal{position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg);display:none;border-radius:4px}
 .modal.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.modal .pic{border-radius:0;aspect-ratio:auto;min-height:340px}
-.mb{padding:24px;position:relative}
+.modal .pic{aspect-ratio:auto;min-height:400px;margin:0;background:var(--panel)}
+.mb{padding:36px 32px;position:relative}
 .mb .x{position:absolute;right:8px;top:8px}
-.sz{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
-.sz button{min-width:48px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px}
+.mb h2{font-size:30px;margin:4px 0 12px}
+.sz{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
+.sz button{min-width:48px;min-height:44px;border:1px solid var(--line);background:none;font-size:15px;border-radius:40px;padding:0 12px}
 .sz button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:40px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;font-size:15px}
 .toast.on{opacity:1}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}nav.top{display:none}.cartbtn{margin-left:auto}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.steps{grid-template-columns:1fr}.two,footer .wrap{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.modal.on{grid-template-columns:1fr}.modal .pic{min-height:240px}.f{grid-template-columns:1fr 1fr}.price{font-size:17px}}
+@media(max-width:900px){nav.top{display:none}.cartbtn{margin-left:auto}.hero .wrap{grid-template-columns:1fr}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.ttl{font-size:16px}.two,footer .wrap,.cols{grid-template-columns:1fr}.modal.on{grid-template-columns:1fr}.modal .pic{min-height:260px}.mb{padding:24px 20px}.tools{gap:4px 16px}.facts{gap:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.pic img,.big img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .35s}
+:root[data-theme=dark] .pic img,:root[data-theme=dark] .big img{mix-blend-mode:normal}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pic img,:root:not([data-theme=light]) .big img{mix-blend-mode:normal}}
+.pic{background:#fff}.big{background:#fff;padding:18px}
+.card:hover .pic img{transform:scale(1.03)}
+.pic .noimg{color:var(--mut);font-size:13px}
+.disc{position:absolute;left:10px;top:10px;background:var(--bg);color:var(--acc);font-size:12px;font-weight:500;padding:3px 8px;border-radius:20px}
+.col{font-size:13px;color:var(--mut)}
+.sizes{font-size:13px;color:var(--mut)}
+.line .mini img{width:100%;height:100%;object-fit:contain}
+.line .mini{background:#fff}
+.modal .pic{background:#fff;padding:20px}
+.count{color:var(--mut);font-size:14px;margin:-8px 0 0}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
-</defs></svg>
 
 <header><div class="bar">
-  <a class="logo" href="#top"><i></i>ECHT <small>одяг з Німеччини</small></a>
-  <nav class="top"><a href="#catalog">Каталог</a><a href="#calc">Замовити за посиланням</a><a href="#how">Як це працює</a><a href="#delivery">Доставка й оплата</a><a href="#contacts">Контакти</a></nav>
-  <button class="cartbtn" id="openCart">Кошик · <span id="cc">0</span></button>
+  <a class="logo" href="#top">ECHT</a>
+  <nav class="top"><a href="#catalog" data-go="w">Жінкам</a><a href="#catalog" data-go="m">Чоловікам</a><a href="#catalog" data-go="kids">Дітям</a><a href="#catalog" data-go="baby">Немовлятам</a><a href="#delivery">Доставка й оплата</a></nav>
+  <button class="cartbtn" id="openCart">Кошик (<span id="cc">0</span>)</button>
 </div></header>
 
-<section class="hero band" id="top"><div class="wrap">
+<section class="band hero" id="top"><div class="wrap">
   <div>
-    <h1>Оригінальні бренди з Німеччини за цінами німецьких розпродажів</h1>
-    <p class="lead">Привозимо речі з офіційних магазинів Zara, H&amp;M, Mango, Adidas та інших. Частина вже чекає в Україні, решту викуповуємо під ваше замовлення.</p>
-    <ol class="steps">
-      <li><b>Оберіть річ</b>у каталозі або на німецькому сайті бренду</li>
-      <li><b>Дізнайтесь ціну</b>калькулятор одразу рахує її в гривнях з доставкою</li>
-      <li><b>Оформіть замовлення</b>менеджер підтвердить розмір і наявність</li>
-      <li><b>Отримайте на Новій пошті</b>з Німеччини зазвичай 10–14 днів</li>
-    </ol>
+    <h1>Zara і H&amp;M <i>з Німеччини</i></h1>
+    <p>Оригінальні речі для всієї родини, куплені в офіційних німецьких магазинах на розпродажах.</p>
+    <a class="cta" href="#catalog">До каталогу</a>
+    <div class="facts"><div><b id="fModels">—</b>моделей у наявності</div><div><b>Пн і Чт</b>дні відправки</div><div><b>Оригінал</b>з офіційних магазинів</div></div>
   </div>
-  <form class="label" id="calc" autocomplete="off">
-    <h3>Замовити за посиланням</h3>
-    <p class="sub">Вставте посилання на річ з німецького сайту і її ціну в євро.</p>
-    <div class="f">
-      <label class="full">Посилання на товар<input id="cLink" type="url" placeholder="https://www.zara.com/de/de/..." inputmode="url"></label>
-      <label>Ціна на сайті, €<input id="cEur" type="number" min="0" step="0.01" value="39.95" inputmode="decimal"></label>
-      <label>Тип речі<select id="cW">
-        <option value="0.2">Футболка, топ (~0,2 кг)</option>
-        <option value="0.5" selected>Сукня, сорочка, джинси (~0,5 кг)</option>
-        <option value="0.8">Светр, худі (~0,8 кг)</option>
-        <option value="1.2">Взуття (~1,2 кг)</option>
-        <option value="1.6">Куртка, пальто (~1,6 кг)</option>
-      </select></label>
-      <label>Розмір<input id="cSize" placeholder="Напр. M або 38"></label>
-      <label>Кількість<input id="cQty" type="number" min="1" value="1" inputmode="numeric"></label>
-    </div>
-    <div class="sum" id="cSum" aria-live="polite"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-      <button class="btn red" type="submit">Додати в кошик</button>
-    </div>
-    <p class="note" id="cNote" style="margin:10px 0 0">Курс, тариф доставки й комісія тут умовні, їх задасте ви.</p>
-  </form>
+  <div class="big" id="heroPic"></div>
 </div></section>
 
-<section class="band" id="catalog"><div class="wrap">
+<section class="band rule" id="catalog"><div class="wrap">
   <h2>Каталог</h2>
-  <div class="chips" id="cats" role="toolbar" aria-label="Категорії"></div>
+  <div class="cats" id="cats" role="toolbar" aria-label="Категорії"></div>
   <div class="tools">
-    <div class="seg" id="stock" role="group" aria-label="Наявність">
-      <button data-v="all" aria-pressed="true">Усі</button><button data-v="ua" aria-pressed="false">В наявності в Україні</button><button data-v="de" aria-pressed="false">Під замовлення</button>
-    </div>
-    <input id="q" type="search" placeholder="Пошук: бренд або річ" aria-label="Пошук">
+    <input id="q" type="search" placeholder="Пошук: сукня, джинси, шкарпетки…" aria-label="Пошук">
     <select id="brandSel" aria-label="Бренд"></select>
     <select id="sort" aria-label="Сортування">
-      <option value="new">Спочатку нові</option><option value="cheap">Спочатку дешевші</option><option value="exp">Спочатку дорожчі</option><option value="disc">Найбільша знижка</option>
+      <option value="new">Нові надходження</option><option value="cheap">Дешевші</option><option value="exp">Дорожчі</option><option value="disc">Більша знижка</option>
     </select>
   </div>
-  <div class="grid" id="grid"></div>
-  <p class="note" style="margin-top:18px">Товари, ціни й залишки на цій сторінці приклади для демонстрації магазину.</p>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid" style="margin-top:24px"></div>
 </div></section>
 
-<section class="band how" id="how"><div class="wrap">
-  <h2>Як це працює</h2>
+<section class="band rule" id="how"><div class="wrap">
+  <h2>Як ми працюємо</h2>
   <div class="cols">
-    <div><svg viewBox="0 0 44 44"><rect x="4" y="10" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 18h36" stroke="var(--red)" stroke-width="2.5"/></svg><h3>Перевіряємо оригінальність</h3><p>Купуємо тільки в офіційних онлайн-магазинах брендів у Німеччині. На запит надішлемо чек.</p></div>
-    <div><svg viewBox="0 0 44 44"><path d="M6 30l8-16h16l8 16z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="22" cy="10" r="4" fill="var(--yel)"/></svg><h3>Підбираємо розмір</h3><p>Надсилаємо додаткові фото, відео й заміри речі. Пишіть менеджеру перед замовленням.</p></div>
-    <div><svg viewBox="0 0 44 44"><rect x="6" y="12" width="32" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 12l16 10 16-10" fill="none" stroke="var(--red)" stroke-width="2.5"/></svg><h3>Збираємо посилку</h3><p>Речі під замовлення приходять на наш склад у Німеччині та їдуть в Україну раз на тиждень.</p></div>
-    <div><svg viewBox="0 0 44 44"><circle cx="14" cy="32" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 26V12h22v14M26 18h8l6 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><h3>Відправляємо Новою поштою</h3><p>Речі з наявності відправляємо за 1–2 дні, під замовлення приблизно за 10–14 днів.</p></div>
+    <div><h3>Тільки оригінал</h3><p>Купуємо в офіційних онлайн-магазинах Zara і H&amp;M у Німеччині.</p></div>
+    <div><h3>Допоможемо з розміром</h3><p>Надішлемо додаткові фото, відео й заміри речі у Viber чи Telegram.</p></div>
+    <div><h3>Усе вже в Україні</h3><p>Речі з каталогу не треба чекати з-за кордону.</p></div>
+    <div><h3>Нова пошта</h3><p>Відправляємо щопонеділка й щочетверга.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="delivery"><div class="wrap two">
+<section class="band rule" id="delivery"><div class="wrap two">
   <div>
-    <h2>Доставка й оплата</h2>
-    <p><b>Ціна під замовлення</b> складається з ціни на німецькому сайті, перерахованої в гривні, доставки за вагою та нашої комісії. Калькулятор вгорі рахує це автоматично.</p>
-    <p><b>Оплата:</b> передоплата за речі під замовлення, для речей з наявності можна накладений платіж. Онлайн-оплату карткою підключимо на наступному етапі.</p>
-    <p><b>Доставка по Україні:</b> Нова пошта, за тарифами перевізника.</p>
+    <h2>Доставка <i>й оплата</i></h2>
+    <p><b>Ціни</b> вказані в гривнях. Менеджер підтвердить суму до сплати, коли перевірить наявність.</p>
+    <p><b>Оплата.</b> Передоплата на картку або накладений платіж.</p>
+    <p><b>Доставка по Україні.</b> Нова пошта, за тарифами перевізника, відправка в понеділок і четвер.</p>
   </div>
   <div>
     <h2>Питання</h2>
-    <details><summary>Чи можна повернути або обміняти річ?</summary><p>Річ з наявності можна обміняти протягом 14 днів, якщо вона без слідів носіння й з бирками. Речі під замовлення повертаються за правилами, які погодимо окремо.</p></details>
-    <details><summary>Чому ціна «+ вага»?</summary><p>Доставка з Німеччини рахується за кілограм, тому до ціни речі додається вартість її ваги. У речах з наявності доставка вже врахована.</p></details>
-    <details><summary>Як дізнатися заміри?</summary><p>Напишіть нам у Viber чи Telegram, надішлемо фото з сантиметром і відео речі.</p></details>
-    <details><summary>Скільки чекати замовлення?</summary><p>Зазвичай 10–14 днів від оплати до відділення Нової пошти.</p></details>
+    <details><summary>Чи можна повернути або обміняти річ?</summary><p class="note">Річ можна обміняти протягом 14 днів, якщо вона без слідів носіння й з бирками.</p></details>
+    <details><summary>Як дізнатися заміри?</summary><p class="note">Напишіть нам у Viber чи Telegram, надішлемо фото з сантиметром і відео речі.</p></details>
+    <details><summary>Річ точно оригінальна?</summary><p class="note">Так, усі речі куплені в офіційних магазинах брендів у Німеччині. На запит надішлемо чек.</p></details>
+    <details><summary>Скільки чекати замовлення?</summary><p class="note">Відправляємо в найближчий понеділок або четвер після підтвердження, далі Нова пошта зазвичай доставляє за 1–3 дні.</p></details>
   </div>
 </div></section>
 
 <footer class="band" id="contacts"><div class="wrap">
-  <div><span class="logo"><i></i>ECHT</span><p>Оригінальний брендовий одяг з Німеччини для всієї родини.</p></div>
-  <div><b>Зв'язатися</b><p>Viber і Telegram: +380 00 000 00 00<br>Щодня з 9:00 до 21:00</p></div>
-  <div><b>Покупцям</b><p><a href="#how">Як це працює</a><br><a href="#delivery">Доставка й оплата</a><br><a href="#calc">Замовити за посиланням</a></p></div>
+  <div><span class="logo">ECHT</span>Оригінальний одяг з Німеччини для всієї родини</div>
+  <div><b>Зв'язатися</b>Viber і Telegram: +380 00 000 00 00<br>Щодня з 9:00 до 21:00</div>
+  <div><b>Покупцям</b><a href="#catalog">Каталог</a><br><a href="#how">Як ми працюємо</a><br><a href="#delivery">Доставка й оплата</a></div>
 </div></footer>
 
 <div class="ov" id="ov"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"></div>
 <aside class="drawer" id="drawer" aria-label="Кошик">
-  <div class="dh"><h3 style="margin:0">Кошик</h3><button class="x" id="closeCart" aria-label="Закрити">×</button></div>
+  <div class="dh"><h2>Кошик</h2><button class="x" id="closeCart" aria-label="Закрити">×</button></div>
   <div class="db" id="cartBody"></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-const RATE=48, KG=450, FEE=0.10; // умовні значення: курс €, доставка ₴/кг, комісія
-const CATS=[["all","Усі"],["w","Жінкам"],["m","Чоловікам"],["gs","Дівчатка 1,5–6 р."],["bs","Хлопчики 1,5–6 р."],["gb","Дівчатка 6–14+ р."],["bb","Хлопчики 6–14+ р."],["baby","Немовлята 0–18 міс."]];
-const P=[
-{id:1,t:"Вовняне пальто прямого крою",b:"Mango",cat:"w",g:"coat",c:"#b89a7a",p:3450,o:6900,s:["S","M","L"],st:"ua"},
-{id:2,t:"Сукня міді з драпіруванням",b:"Zara",cat:"w",g:"dress",c:"#7a1f2b",p:1290,o:2190,s:["XS","S","M"],st:"ua"},
-{id:3,t:"Светр оверсайз в рубчик",b:"H&M",cat:"w",g:"hoodie",c:"#d8cfc0",p:550,o:1549,s:["S","M","L","XL"],st:"ua"},
-{id:4,t:"Джинси wide leg",b:"Esprit",cat:"w",g:"jeans",c:"#5b7aa6",p:1150,o:1990,s:["26","28","30"],st:"de"},
-{id:5,t:"Кросівки шкіряні",b:"Adidas",cat:"w",g:"shoe",c:"#f0eee8",p:2690,o:4200,s:["37","38","39","40"],st:"de"},
-{id:6,t:"Пуховик з капюшоном",b:"Tom Tailor",cat:"m",g:"coat",c:"#2d3a2e",p:3890,o:6500,s:["M","L","XL"],st:"ua"},
-{id:7,t:"Худі з бавовни",b:"Puma",cat:"m",g:"hoodie",c:"#3b4a6b",p:990,o:1790,s:["M","L","XL","XXL"],st:"de"},
-{id:8,t:"Футболка базова, 2 шт.",b:"s.Oliver",cat:"m",g:"tee",c:"#ececec",p:640,o:990,s:["M","L","XL"],st:"ua"},
-{id:9,t:"Джинси slim fit",b:"Levi's",cat:"m",g:"jeans",c:"#2f4565",p:2190,o:3500,s:["31","32","33","34"],st:"de"},
-{id:10,t:"Сукня з тюлем",b:"Zara",cat:"gs",g:"dress",c:"#e7b7c3",p:690,o:1190,s:["98","104","110"],st:"ua"},
-{id:11,t:"Світшот з принтом",b:"H&M",cat:"gs",g:"hoodie",c:"#f2c230",p:420,o:799,s:["92","98","104","110"],st:"de"},
-{id:12,t:"Комбінезон утеплений",b:"Name it",cat:"bs",g:"coat",c:"#3f6a8a",p:1590,o:2790,s:["92","98","104"],st:"ua"},
-{id:13,t:"Футболка з машинкою",b:"H&M",cat:"bs",g:"tee",c:"#9cc3e4",p:260,o:449,s:["98","104","110","116"],st:"ua"},
-{id:14,t:"Куртка демісезонна",b:"Zara",cat:"gb",g:"coat",c:"#c46a7c",p:1490,o:2490,s:["128","134","140","152"],st:"de"},
-{id:15,t:"Джинси mom fit",b:"Mango Kids",cat:"gb",g:"jeans",c:"#8ea7c8",p:790,o:1290,s:["134","140","152"],st:"ua"},
-{id:16,t:"Худі спортивне",b:"Adidas",cat:"bb",g:"hoodie",c:"#262626",p:1190,o:1990,s:["140","152","164"],st:"de"},
-{id:17,t:"Кросівки",b:"Puma",cat:"bb",g:"shoe",c:"#d9e2ea",p:1390,o:2290,s:["33","34","35","36"],st:"ua"},
-{id:18,t:"Боді, набір 3 шт.",b:"H&M",cat:"baby",g:"body",c:"#f4e1cf",p:480,o:899,s:["56","62","68","74"],st:"ua"},
-{id:19,t:"Комбінезон в'язаний",b:"Zara",cat:"baby",g:"body",c:"#c9d8c2",p:690,o:1190,s:["62","68","74","80"],st:"de"},
-{id:20,t:"Сорочка лляна",b:"Mango",cat:"m",g:"tee",c:"#e9e1cf",p:1090,o:1990,s:["M","L"],st:"de"}
-];
-const SH={
-tee:'<path d="M60 30 85 22Q100 36 115 22L140 30 172 62 152 82 140 72V196H60V72L48 82 28 62Z"/>',
-hoodie:'<path d="M64 36 84 26Q100 18 116 26L136 36 166 150 148 156 136 92V198H64V92L52 156 34 150Z"/><path d="M84 26Q100 54 116 26" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3"/>',
-dress:'<path d="M80 22 92 26Q100 36 108 26L120 22 124 72 117 92 162 202H38L83 92 76 72Z"/>',
-jeans:'<path d="M60 22H140L146 202H108L100 84 92 202H54Z"/><path d="M60 36H140" stroke="#000" stroke-opacity=".25" stroke-width="3"/>',
-coat:'<path d="M64 30 86 22 100 40 114 22 136 30 164 170 146 174 136 100V210H64V100L54 174 36 170Z"/><path d="M100 40V210" stroke="#000" stroke-opacity=".28" stroke-width="3"/><g fill="#000" fill-opacity=".3"><circle cx="108" cy="80" r="4"/><circle cx="108" cy="120" r="4"/><circle cx="108" cy="160" r="4"/></g>',
-shoe:'<path d="M26 150Q34 108 78 110L110 96Q132 120 170 128Q186 134 184 160L26 162Z"/><rect x="22" y="160" width="166" height="16" rx="6" fill="#fff" stroke="#000" stroke-opacity=".2"/><path d="M84 112 96 132M98 106 110 126" stroke="#000" stroke-opacity=".3" stroke-width="3"/>',
-body:'<path d="M70 32 88 24Q100 36 112 24L130 32 152 58 136 70 130 62V140Q122 178 108 180H92Q78 178 70 140V62L64 70 48 58Z"/>'
-};
-const svg=(p,cls)=>`<svg viewBox="0 0 200 220" aria-hidden="true"><g fill="${p.c}" stroke="#000" stroke-opacity=".18" stroke-width="2">${SH[p.g]}</g><g fill="url(#sh)" stroke="none">${SH[p.g].match(/<path d="[^"]+"/)[0]}/></g></svg>`;
-const bg=c=>`background:color-mix(in srgb,${c} 18%,var(--card))`;
-const uah=n=>Math.round(n).toLocaleString('uk-UA')+' ₴';
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+// Каталог: товари з Viber-групи «Наявність Україна». v: варіанти за розміром (n — № фото, e — ціна €, o — стара ціна €, u — ціна ₴)
+// Ціни: € зі скрінів × курс НБУ на 10.12.2026 × (1 + націнка), округлено вгору до гривні
+let RATE=49.07, MARKUP=0.20;
+let P=[{"id":1,"b":"Zara","t":"Поло в смужку","c":"кремовий","cat":["bb"],"v":[{"n":1,"s":"6 р. (116 см)","e":2.78,"o":null,"u":null}]},{"id":2,"b":"H&M","t":"Джогери з трикотажу","c":"чорний","cat":["bb","gb"],"v":[{"n":2,"s":"164 (13–14 р.)","e":7.99,"o":14.99,"u":null}]},{"id":3,"b":"H&M","t":"Довга сукня-футболка","c":"чорний у смужку","cat":["w"],"v":[{"n":3,"s":"S","e":7.99,"o":19.99,"u":null},{"n":83,"s":"L","e":7.99,"o":19.99,"u":null},{"n":111,"s":"XL","e":7.99,"o":19.99,"u":null}]},{"id":4,"b":"H&M","t":"Шкарпетки, 5 пар","c":"зелений, чорний, білий","cat":["bs","gs"],"v":[{"n":4,"s":"19/21","e":1.59,"o":5.99,"u":null}]},{"id":5,"b":"H&M","t":"Поло slim fit","c":"блакитний","cat":["m"],"v":[{"n":5,"s":"L","e":6.99,"o":9.99,"u":null},{"n":120,"s":"M","e":6.99,"o":9.99,"u":null}]},{"id":6,"b":"Zara","t":"Шорти-бермуди з воланами й перлинками","c":"рожевий","cat":["gb"],"v":[{"n":6,"s":"11–12 р. (148 см)","e":3.99,"o":null,"u":null}]},{"id":7,"b":"Zara","t":"Жакардовий кардиган зі знімним хутряним коміром","c":"ніжно-бузковий","cat":["gb"],"v":[{"n":7,"s":"12–13 р. (156 см)","e":5.99,"o":null,"u":null},{"n":8,"s":"13–14 р. (164 см)","e":5.99,"o":null,"u":null}]},{"id":8,"b":"Zara","t":"Джинси wide leg з вишивкою","c":"сірий","cat":["gb"],"v":[{"n":9,"s":"8–9 р. (134 см)","e":9.99,"o":null,"u":null}]},{"id":9,"b":"Zara","t":"В’язана шапка в горошок з помпоном","c":"пісочний","cat":["gs"],"v":[{"n":10,"s":"1–3 р. (50 см)","e":1.99,"o":null,"u":null}]},{"id":10,"b":"Zara","t":"В’язана спідниця з ажурною облямівкою","c":"сірий","cat":["gb"],"v":[{"n":11,"s":"12–13 р. (156 см)","e":3.99,"o":null,"u":null}]},{"id":11,"b":"Zara","t":"М’яка спідниця з перлинками","c":"сіро-бежевий","cat":["gb"],"v":[{"n":12,"s":"13–14 р. (164 см)","e":3.99,"o":null,"u":null}]},{"id":12,"b":"Zara","t":"Футболка з жилетом із заклепками","c":"кремовий","cat":["gb"],"v":[{"n":13,"s":"12–13 р. (156 см)","e":7.99,"o":null,"u":null},{"n":14,"s":"13–14 р. (164 см)","e":3.99,"o":null,"u":null}]},{"id":13,"b":"Zara","t":"Лаковані балетки","c":"молочний","cat":["gb"],"v":[{"n":15,"s":"35 (22,3 см)","e":5.99,"o":null,"u":null}]},{"id":14,"b":"Zara","t":"Шкіряні кеди","c":"гірчичний","cat":["bb","gb"],"v":[{"n":16,"s":"33 (20,9 см)","e":12.99,"o":null,"u":null}]},{"id":15,"b":"Zara","t":"Сукня в смужку із сердечками","c":"рожевий","cat":["gb"],"v":[{"n":17,"s":"13–14 р. (164 см)","e":3.99,"o":null,"u":null}]},{"id":16,"b":"Zara","t":"В’язана хустка з квітковою вишивкою","c":"пісочний","cat":["w"],"v":[{"n":18,"s":"M","e":3.99,"o":null,"u":null}]},{"id":17,"b":"Zara","t":"Однотонна футболка","c":"синій","cat":["baby"],"v":[{"n":19,"s":"6–9 міс. (74 см)","e":1.99,"o":null,"u":null}]},{"id":18,"b":"Zara","t":"Спідниця з квітковою вишивкою","c":"кремовий","cat":["gb"],"v":[{"n":20,"s":"12–13 р. (156 см)","e":5.99,"o":null,"u":null}]},{"id":19,"b":"Zara","t":"Спідниця-шорти в гусячу лапку","c":"білий з чорним","cat":["gb"],"v":[{"n":21,"s":"12–13 р. (156 см)","e":3.99,"o":null,"u":null}]},{"id":20,"b":"Zara","t":"Сукня з рубчастим верхом і спідницею в клітинку","c":"синій","cat":["gb"],"v":[{"n":22,"s":"9–10 р. (140 см)","e":5.99,"o":null,"u":null}]},{"id":21,"b":"Zara","t":"Спідниця-шорти з квітковим принтом і воланами","c":"кремовий","cat":["gb"],"v":[{"n":23,"s":"11–12 р. (148 см)","e":3.99,"o":null,"u":null}]},{"id":22,"b":"Zara","t":"Рубчаста сукня з блискучими смужками","c":"сірий меланж","cat":["gb"],"v":[{"n":24,"s":"6–7 р. (122 см)","e":3.99,"o":null,"u":null}]},{"id":23,"b":"Zara","t":"Трусики з ведмедиками, 6 шт.","c":"різнокольоровий","cat":["gs"],"v":[{"n":25,"s":"4 р. (104 см)","e":5.99,"o":null,"u":null}]},{"id":24,"b":"Zara","t":"Футболка з жилетом у смужку","c":"у смужку","cat":["bb","gb"],"v":[{"n":26,"s":"12–13 р. (156 см)","e":3.99,"o":null,"u":null}]},{"id":25,"b":"Zara","t":"Класичні балетки","c":"чорний","cat":["gb"],"v":[{"n":27,"s":"32 (20,3 см)","e":6.99,"o":null,"u":null}]},{"id":26,"b":"H&M","t":"Рубчаста трикотажна сукня","c":"рожевий","cat":["gs"],"v":[{"n":28,"s":"98/104","e":2.59,"o":null,"u":null}]},{"id":27,"b":"H&M","t":"Костюм з рубчастої бавовни","c":"світло-теракотовий","cat":["gs"],"v":[{"n":29,"s":"110","e":3.99,"o":null,"u":null}]},{"id":28,"b":"H&M","t":"Рубчаста трикотажна сукня","c":"чорний у смужку","cat":["gb"],"v":[{"n":30,"s":"170","e":3.59,"o":null,"u":null}]},{"id":29,"b":"H&M","t":"Безшовний м’який бюстгальтер","c":"пудровий","cat":["w"],"v":[{"n":31,"s":"M","e":4.99,"o":null,"u":null}]},{"id":30,"b":"H&M","t":"Сатинова піжама","c":"білий у квіточку","cat":["gb"],"v":[{"n":32,"s":"170","e":4.99,"o":null,"u":null}]},{"id":31,"b":"H&M","t":"Бавовняна сорочка button-down","c":"білий","cat":["bb"],"v":[{"n":33,"s":"140","e":6.99,"o":null,"u":null}]},{"id":32,"b":"H&M","t":"Бавовняний светр","c":"темно-синій","cat":["bb"],"v":[{"n":34,"s":"122/128","e":5.99,"o":null,"u":null}]},{"id":33,"b":"H&M","t":"Рубчасті бавовняні лонгсліви, 2 шт.","c":"блакитний і рожевий","cat":["gs"],"v":[{"n":35,"s":"92","e":6.99,"o":null,"u":null}]},{"id":34,"b":"H&M","t":"Довга сукня-футболка","c":"кремовий у чорну смужку","cat":["w"],"v":[{"n":36,"s":"S","e":6.99,"o":null,"u":null}]},{"id":35,"b":"H&M","t":"Джогери зі стрілками","c":"темно-синій","cat":["bb"],"v":[{"n":37,"s":"122","e":7.99,"o":null,"u":null}]},{"id":36,"b":"H&M","t":"Бавовняні чінос loose fit","c":"темно-синій","cat":["bb"],"v":[{"n":38,"s":"164","e":7.99,"o":null,"u":null},{"n":39,"s":"170","e":7.99,"o":null,"u":null}]},{"id":37,"b":"H&M","t":"Темно-сині штани","c":"темно-синій","cat":["w"],"v":[{"n":40,"s":"один розмір","e":null,"o":null,"u":null}]},{"id":38,"b":"H&M","t":"Шкарпетки, 5 пар","c":"","cat":["w"],"v":[{"n":55,"s":"37/39","e":null,"o":null,"u":240}]},{"id":39,"b":"H&M","t":"Бавовняні чінос loose fit","c":"бежевий","cat":["bb"],"v":[{"n":42,"s":"170","e":6.99,"o":null,"u":null},{"n":43,"s":"164","e":6.99,"o":null,"u":null},{"n":44,"s":"146","e":6.99,"o":null,"u":null},{"n":45,"s":"158","e":6.99,"o":null,"u":null}]},{"id":40,"b":"H&M","t":"Штани-парашути","c":"світло-бежевий","cat":["bb","gb"],"v":[{"n":46,"s":"164","e":9.99,"o":null,"u":null}]},{"id":41,"b":"H&M","t":"Штани-парашути","c":"темно-синій","cat":["bb","gb"],"v":[{"n":47,"s":"170","e":5.99,"o":null,"u":null},{"n":48,"s":"164","e":5.99,"o":null,"u":null}]},{"id":42,"b":"H&M","t":"Футболка loose fit","c":"чорний","cat":["m"],"v":[{"n":49,"s":"M","e":3.59,"o":null,"u":null},{"n":50,"s":"L","e":3.59,"o":null,"u":null}]},{"id":43,"b":"H&M","t":"Махрові шкарпетки, 5 пар","c":"білий","cat":["bb","gb"],"v":[{"n":51,"s":"31/33","e":2.99,"o":null,"u":null}]},{"id":44,"b":"H&M","t":"Махрові шкарпетки, 5 пар","c":"чорний і білий","cat":["bb","gb"],"v":[{"n":52,"s":"31/33","e":3.99,"o":null,"u":null}]},{"id":45,"b":"H&M","t":"Довга сукня-футболка в смужку","c":"","cat":["w"],"v":[{"n":53,"s":"L","e":null,"o":null,"u":null}]},{"id":46,"b":"H&M","t":"Шкарпетки, 7 пар","c":"","cat":["bs","gs"],"v":[{"n":54,"s":"22/24","e":null,"o":null,"u":270}]},{"id":47,"b":"H&M","t":"Рожевий рубчастий комплект","c":"","cat":["w"],"v":[{"n":56,"s":"один розмір","e":null,"o":null,"u":null}]},{"id":48,"b":"Zara","t":"Джинси straight fit","c":"графітовий","cat":["w"],"v":[{"n":57,"s":"38","e":5.99,"o":null,"u":null}]},{"id":49,"b":"Zara","t":"Прямі джинси","c":"темно-сірий","cat":["w"],"v":[{"n":58,"s":"40","e":5.99,"o":null,"u":null}]},{"id":50,"b":"Zara","t":"Поло з бавовни й льону","c":"сіро-бежевий","cat":["bb"],"v":[{"n":59,"s":"9–10 р. (140 см)","e":4.3,"o":null,"u":null}]},{"id":51,"b":"Zara","t":"Худі на блискавці","c":"рожевий","cat":["gb"],"v":[{"n":60,"s":"11–12 р. (148 см)","e":3.23,"o":null,"u":null}]},{"id":52,"b":"Zara","t":"Бавовняний светр","c":"кам’яно-сірий","cat":["w"],"v":[{"n":61,"s":"S","e":7.99,"o":null,"u":null}]},{"id":53,"b":"Zara","t":"Футболка з вирізами й бантиками","c":"рожевий","cat":["gb"],"v":[{"n":62,"s":"13–14 р. (164 см)","e":1.59,"o":null,"u":null},{"n":63,"s":"8–9 р. (131 см)","e":3.18,"o":null,"u":null}]},{"id":54,"b":"Zara","t":"Рубчаста футболка","c":"бузковий","cat":["w"],"v":[{"n":64,"s":"M","e":5.18,"o":null,"u":null}]},{"id":55,"b":"Zara","t":"В’язаний кардиган з коротким рукавом","c":"рожевий","cat":["w"],"v":[{"n":65,"s":"S","e":6.59,"o":null,"u":null}]},{"id":56,"b":"Zara","t":"Мереживна спідниця міді","c":"молочний","cat":["w"],"v":[{"n":66,"s":"L","e":5.99,"o":null,"u":null}]},{"id":57,"b":"Zara","t":"Прямий лонгслів","c":"бежевий","cat":["w"],"v":[{"n":67,"s":"L","e":4.59,"o":null,"u":null},{"n":68,"s":"S","e":4.59,"o":null,"u":null}]},{"id":58,"b":"H&M","t":"Бежева футболка з драпіруванням","c":"","cat":["w"],"v":[{"n":69,"s":"один розмір","e":null,"o":null,"u":null}]},{"id":59,"b":"Zara","t":"Рубчастий кардиган з хвилястим оздобленням","c":"білий","cat":["w"],"v":[{"n":70,"s":"L","e":6.59,"o":null,"u":null}]},{"id":60,"b":"Zara","t":"Рубчаста водолазка","c":"білий","cat":["bb","gb"],"v":[{"n":71,"s":"12–13 р. (156 см)","e":1.79,"o":null,"u":null}]},{"id":61,"b":"Zara","t":"Куртка-пуфер з льоном","c":"коричневий","cat":["m"],"v":[{"n":72,"s":"M","e":5.51,"o":null,"u":null}]},{"id":62,"b":"H&M","t":"Стьобаний жилет","c":"світло-бежевий у квіточку","cat":["bb","bs","gb","gs"],"v":[{"n":73,"s":"98/104 (2–4 р.)","e":4.99,"o":19.99,"u":null},{"n":75,"s":"122/128 (6–8 р.)","e":4.99,"o":19.99,"u":null}]},{"id":63,"b":"Zara","t":"М’які кеди","c":"синій","cat":["bs","gs"],"v":[{"n":76,"s":"26 (16,3 см)","e":4.59,"o":null,"u":null}]},{"id":64,"b":"H&M","t":"В’язаний кардиган","c":"кремовий","cat":["w"],"v":[{"n":77,"s":"M","e":5.99,"o":19.99,"u":null}]},{"id":65,"b":"H&M","t":"Трикотажні футболки, 5 шт.","c":"бузковий і м’ятний","cat":["gb"],"v":[{"n":78,"s":"122/128 (6–8 р.)","e":14.99,"o":24.99,"u":null}]},{"id":66,"b":"H&M","t":"Приталений кардиган","c":"світло-бежевий","cat":["w"],"v":[{"n":79,"s":"L","e":6.99,"o":29.99,"u":null},{"n":80,"s":"M","e":6.99,"o":29.99,"u":null}]},{"id":67,"b":"H&M","t":"Шкарпетки, 10 пар","c":"блакитний і сизий","cat":["bb","gb"],"v":[{"n":81,"s":"34/36","e":4.99,"o":9.99,"u":null}]},{"id":68,"b":"H&M","t":"Бавовняні футболки, 5 шт.","c":"світло-сірий","cat":["bb","bs","gb","gs"],"v":[{"n":85,"s":"122/128 (6–8 р.)","e":5.99,"o":24.99,"u":null},{"n":86,"s":"98/104","e":5.99,"o":null,"u":null}]},{"id":69,"b":"H&M","t":"Худі loose fit","c":"темно-сірий","cat":["m","w"],"v":[{"n":87,"s":"L","e":4.99,"o":19.99,"u":null},{"n":103,"s":"S","e":4.99,"o":19.99,"u":null}]},{"id":70,"b":"Zara","t":"Базові чінос","c":"темно-синій","cat":["bb"],"v":[{"n":88,"s":"6–7 р. (122 см)","e":5.38,"o":null,"u":null}]},{"id":71,"b":"Zara","t":"Прямі штани","c":"зелений","cat":["bb"],"v":[{"n":89,"s":"6–7 р. (122 см)","e":2.75,"o":null,"u":null},{"n":90,"s":"8–9 р. (134 см)","e":2.75,"o":null,"u":null},{"n":91,"s":"7–8 р. (128 см)","e":2.75,"o":null,"u":null},{"n":92,"s":"9–10 р. (140 см)","e":2.75,"o":null,"u":null},{"n":93,"s":"13–14 р. (164 см)","e":2.75,"o":null,"u":null}]},{"id":72,"b":"Zara","t":"Прямі штани","c":"сіро-бежевий","cat":["bb"],"v":[{"n":94,"s":"13–14 р. (164 см)","e":2.75,"o":null,"u":null}]},{"id":73,"b":"H&M","t":"Худі на блискавці loose fit","c":"темно-сірий","cat":["m","w"],"v":[{"n":96,"s":"M","e":5.99,"o":null,"u":null},{"n":97,"s":"S","e":5.99,"o":24.99,"u":null},{"n":98,"s":"XL","e":5.99,"o":24.99,"u":null},{"n":100,"s":"L","e":5.99,"o":24.99,"u":null}]},{"id":74,"b":"H&M","t":"Сукня оверсайз з капюшоном","c":"блакитний","cat":["w"],"v":[{"n":102,"s":"S","e":12.99,"o":24.99,"u":null}]},{"id":75,"b":"H&M","t":"Легінси кльош","c":"рожевий","cat":["gb"],"v":[{"n":104,"s":"134 (8–9 р.)","e":2.99,"o":9.99,"u":null}]},{"id":76,"b":"H&M","t":"Футболки, 3 шт.","c":"бузковий і рожевий","cat":["gs"],"v":[{"n":106,"s":"98/104 (2–4 р.)","e":3.99,"o":14.99,"u":null}]},{"id":77,"b":"H&M","t":"Короткі шкарпетки, 7 пар","c":"рожевий у квіточку","cat":["w"],"v":[{"n":107,"s":"37/39","e":2.99,"o":9.99,"u":null}]},{"id":78,"b":"H&M","t":"Червоні шкарпетки","c":"","cat":["bb","gb"],"v":[{"n":108,"s":"31/33","e":null,"o":null,"u":null}]},{"id":79,"b":"H&M","t":"Білі шкарпетки, 5 пар","c":"","cat":["bb","gb"],"v":[{"n":109,"s":"31/33","e":null,"o":null,"u":null}]},{"id":80,"b":"H&M","t":"Рубчасті бавовняні легінси","c":"світло-рожевий","cat":["gs"],"v":[{"n":110,"s":"92 (1½–2 р.)","e":3.59,"o":5.99,"u":null}]},{"id":81,"b":"Zara","t":"Рубчаста футболка з прикрасами","c":"синьо-сірий","cat":["gb"],"v":[{"n":113,"s":"8–9 р. (131 см)","e":1.19,"o":null,"u":null},{"n":114,"s":"11–12 р. (148 см)","e":1.19,"o":null,"u":null},{"n":115,"s":"9–10 р. (140 см)","e":1.19,"o":null,"u":null}]},{"id":82,"b":"Zara","t":"Жилет з ажурною вишивкою","c":"білий","cat":["gb"],"v":[{"n":116,"s":"12–13 р. (156 см)","e":5.99,"o":null,"u":null},{"n":117,"s":"9–10 р. (140 см)","e":5.99,"o":null,"u":null},{"n":118,"s":"6–7 р. (122 см)","e":5.99,"o":null,"u":null}]},{"id":83,"b":"H&M","t":"Балетки з перекрученою деталлю","c":"бордовий","cat":["w"],"v":[{"n":119,"s":"39","e":8.99,"o":24.99,"u":null}]},{"id":84,"b":"H&M","t":"Облягаюча футболка","c":"білий","cat":["w"],"v":[{"n":121,"s":"XXL","e":1.59,"o":5.99,"u":null}]},{"id":85,"b":"H&M","t":"Сукня з рукавами-крильцями","c":"темно-коричневий","cat":["w"],"v":[{"n":122,"s":"S","e":5.99,"o":19.99,"u":null}]},{"id":86,"b":"Zara","t":"Сорочка-овершот, не потребує прасування","c":"зелений меланж","cat":["m"],"v":[{"n":123,"s":"L","e":7.99,"o":null,"u":null}]},{"id":87,"b":"Zara","t":"Шкіряні сандалі з ремінцями","c":"коричневий","cat":["bs","gs"],"v":[{"n":124,"s":"26 (16,3 см)","e":4.79,"o":null,"u":null},{"n":125,"s":"27 (16,9 см)","e":4.79,"o":null,"u":null},{"n":126,"s":"28 (17,6 см)","e":4.79,"o":null,"u":null}]},{"id":88,"b":"H&M","t":"Трикотажний топ з драпіруванням","c":"коричневий","cat":["w"],"v":[{"n":127,"s":"S","e":3.99,"o":9.99,"u":null},{"n":129,"s":"M","e":3.99,"o":9.99,"u":null}]},{"id":89,"b":"H&M","t":"Трикотажний топ з драпіруванням","c":"кремовий","cat":["w"],"v":[{"n":130,"s":"M","e":4.99,"o":9.99,"u":null},{"n":131,"s":"L","e":4.99,"o":9.99,"u":null}]},{"id":90,"b":"H&M","t":"Труси-боксери, 5 шт.","c":"білий і сірий","cat":["bb"],"v":[{"n":132,"s":"122/128 (6–8 р.)","e":4.99,"o":9.99,"u":null}]},{"id":91,"b":"H&M","t":"Топ з драпіруванням і вирізом «човник»","c":"кремовий","cat":["w"],"v":[{"n":133,"s":"L","e":6.99,"o":null,"u":null}]}];
+const CATS=[["all","Усі"],["w","Жінкам"],["m","Чоловікам"],["gs","Дівчатка 1,5–6"],["bs","Хлопчики 1,5–6"],["gb","Дівчатка 6–14+"],["bb","Хлопчики 6–14+"],["baby","Немовлята 0–18 міс."]];
+const KIDS=['gs','bs','gb','bb'];
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const toU=e=>Math.ceil(e*RATE*(1+MARKUP));
+const eur=n=>uah(toU(n));
+const uah=n=>Math.round(n).toLocaleString('uk-UA')+' ₴';
+const img=n=>`img/${String(n).padStart(3,'0')}.webp`;
+const src=v=>v.img&&/^(https:\/\/lh3\.googleusercontent\.com\/|\/_blob\/)/.test(v.img)?v.img:img(v.n);
+const pic=(v,alt)=>`<img src="${esc(src(v))}" alt="${esc(alt)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'noimg',textContent:'Фото скоро буде'}))">`;
+const vPrice=v=>v.e!=null?uah(toU(v.e)):v.u!=null?uah(v.u):'Ціна за запитом';
+const vDisc=v=>v.e!=null&&v.o?Math.round((1-v.e/v.o)*100):0;
+const minE=p=>{const a=p.v.filter(v=>v.e!=null).map(v=>v.e);return a.length?Math.min(...a):Infinity};
+const maxDisc=p=>Math.max(0,...p.v.map(vDisc));
+function priceHtml(p){const pr=p.v.filter(v=>v.e!=null);
+  if(!pr.length)return `<span class="sale">${vPrice(p.v[0])}</span>`;
+  const lo=Math.min(...pr.map(v=>v.e)),hi=Math.max(...pr.map(v=>v.e)),o=Math.max(0,...pr.map(v=>v.o||0));
+  return `<span class="sale">${lo<hi?'від ':''}${eur(lo)}</span>${o>lo?`<s>${eur(o)}</s>`:''}`}
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let st={cat:'all',stock:'all',q:'',brand:'',sort:'new'};
-let cart=store.get('echt-cart',[]);
+let st={cat:'all',q:'',brand:'',sort:'new'};
+let cart=store.get('echt-cart-v2',[]);
 
+$('fModels').textContent=P.length;
+const hero=P.find(p=>maxDisc(p)>50)||P[0];
+$('heroPic').innerHTML=pic(hero.v[0],hero.t);
 $('cats').innerHTML=CATS.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
-const brands=[...new Set(P.map(p=>p.b))].sort();
-$('brandSel').innerHTML='<option value="">Усі бренди</option>'+brands.map(b=>`<option>${esc(b)}</option>`).join('');
+$('brandSel').innerHTML='<option value="">Усі бренди</option>'+[...new Set(P.map(p=>p.b))].sort().map(b=>`<option>${esc(b)}</option>`).join('');
 
 function render(){
-  let L=P.filter(p=>(st.cat==='all'||p.cat===st.cat)&&(st.stock==='all'||p.st===st.stock)&&(!st.brand||p.b===st.brand)&&(!st.q||(p.t+' '+p.b).toLowerCase().includes(st.q)));
-  const d=p=>1-p.p/p.o;
-  if(st.sort==='cheap')L.sort((a,b)=>a.p-b.p);else if(st.sort==='exp')L.sort((a,b)=>b.p-a.p);else if(st.sort==='disc')L.sort((a,b)=>d(b)-d(a));
-  $('grid').innerHTML=L.length?L.map(p=>`<button class="card" data-id="${p.id}">
-    <div class="pic" style="${bg(p.c)}">${svg(p)}<span class="tag">−${Math.round(d(p)*100)}%</span><span class="av ${p.st}">${p.st==='ua'?'В Україні':'Під замовлення'}</span></div>
-    <span class="brand">${esc(p.b)}</span><span class="ttl">${esc(p.t)}</span>
-    <span class="price">${uah(p.p)}${p.st==='de'?' <small style="font:500 13px Golos Text">+ вага</small>':''}<s>${uah(p.o)}</s></span>
-    <span class="sizes">Розміри: ${p.s.join(', ')}</span></button>`).join(''):'<div class="empty">Нічого не знайшли. Спробуйте іншу категорію або <a href="#calc">замовте річ за посиланням</a>.</div>';
+  let L=P.filter(p=>(st.cat==='all'||p.cat.includes(st.cat)||(st.cat==='kids'&&p.cat.some(c=>KIDS.includes(c))))&&(!st.brand||p.b===st.brand)&&(!st.q||(p.t+' '+p.b+' '+p.c+' '+p.v.map(v=>v.s).join(' ')).toLowerCase().includes(st.q)));
+  if(st.sort==='new')L.sort((a,b)=>Math.max(...b.v.map(v=>v.n))-Math.max(...a.v.map(v=>v.n)));
+  else if(st.sort==='cheap')L.sort((a,b)=>minE(a)-minE(b));else if(st.sort==='exp')L.sort((a,b)=>(minE(b)===Infinity?-1:minE(b))-(minE(a)===Infinity?-1:minE(a)));else L.sort((a,b)=>maxDisc(b)-maxDisc(a));
+  $('count').textContent=L.length?`${L.length} ${L.length%10===1&&L.length%100!==11?'модель':(L.length%10>=2&&L.length%10<=4&&(L.length%100<10||L.length%100>=20))?'моделі':'моделей'}`:'';
+  $('grid').innerHTML=L.length?L.map(p=>{const d=maxDisc(p);return `<button class="card" data-id="${p.id}">
+    <div class="pic">${pic(p.v[0],p.t)}${d?`<span class="disc">−${d}%</span>`:''}</div>
+    <span class="brand">${esc(p.b)}</span><span class="ttl">${esc(p.t)}</span>${p.c?`<span class="col">${esc(p.c)}</span>`:''}
+    <span class="price">${priceHtml(p)}</span>
+    <span class="sizes">${p.v.length>1?'Розміри':'Розмір'}: ${p.v.map(v=>esc(v.s)).join(', ')}</span></button>`}).join(''):'<div class="empty">Нічого не знайшли. Спробуйте іншу категорію або змініть пошук.</div>';
 }
 function setPressed(box,attr,val){box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val))}
-$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.k;setPressed($('cats'),'k',st.cat);render()};
-$('stock').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.stock=b.dataset.v;setPressed($('stock'),'v',st.stock);render()};
+function setCat(k){st.cat=k;setPressed($('cats'),'k',k);render()}
+$('cats').onclick=e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.k)};
+document.querySelector('nav.top').onclick=e=>{const a=e.target.closest('a[data-go]');if(a)setCat(a.dataset.go)};
 $('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();render()};
 $('brandSel').onchange=e=>{st.brand=e.target.value;render()};
 $('sort').onchange=e=>{st.sort=e.target.value;render()};
 
-// modal
-let cur=null,size=null;
-function openP(p){cur=p;size=null;const m=$('modal');
-  m.innerHTML=`<div class="pic" style="${bg(p.c)}">${svg(p)}<span class="tag">−${Math.round((1-p.p/p.o)*100)}%</span></div>
-  <div class="mb"><button class="x" data-close aria-label="Закрити">×</button><span class="brand">${esc(p.b)}</span><h2 id="mT" style="margin:4px 0 10px;font-size:28px">${esc(p.t)}</h2>
-  <div class="price" style="font-size:28px">${uah(p.p)}<s>${uah(p.o)}</s></div>
-  <p class="note">${p.st==='ua'?'В наявності в Україні, відправка за 1–2 дні. Доставка з Німеччини вже врахована.':'Під замовлення з Німеччини, 10–14 днів. До ціни додається доставка за вагою, менеджер назве точну суму.'}</p>
-  <b>Розмір</b><div class="sz" id="sz">${p.s.map(s=>`<button data-s="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}</div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" id="add">Додати в кошик</button></div>
-  <p class="note" style="margin-top:14px">Потрібні додаткові фото, відео чи заміри? Напишіть нам у Viber або Telegram.</p></div>`;
-  m.classList.add('on');$('ov').classList.add('on');
-  $('sz').onclick=e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;setPressed($('sz'),'s',size)};
-  $('add').onclick=()=>{if(!size){toast('Оберіть розмір');return}addItem({id:'p'+p.id,t:p.t,b:p.b,g:p.g,c:p.c,price:p.p,size,st:p.st});closeAll()};
-  m.querySelector('[data-close]').focus();
+function openP(p){let sel=p.v.length===1?p.v[0]:null;const m=$('modal');
+  const draw=()=>{const v=sel||p.v[0],d=vDisc(v);
+    m.innerHTML=`<div class="pic">${pic(v,p.t)}</div>
+    <div class="mb"><button class="x" data-close aria-label="Закрити">×</button><span class="brand">${esc(p.b)}</span><h2 id="mT">${esc(p.t)}</h2>
+    ${p.c?`<div class="col" style="margin-bottom:10px">Колір: ${esc(p.c)}</div>`:''}
+    <div class="price" style="font-size:22px"><span class="sale">${vPrice(v)}</span>${v.o&&v.e!=null?`<s>${eur(v.o)}</s> <small>−${d}%</small>`:''}</div>
+    <p class="note" style="margin-top:12px">В наявності в Україні, відправка Новою поштою в понеділок і четвер.</p>
+    <div class="note" style="margin-top:18px">Розмір</div><div class="sz" id="sz">${p.v.map(x=>`<button data-n="${x.n}" aria-pressed="${sel===x}">${esc(x.s)}</button>`).join('')}</div>
+    <button class="btn" id="add" style="width:100%">Додати в кошик</button>
+    <p class="note" style="margin-top:16px">Потрібні заміри чи додаткові фото? Напишіть нам у Viber або Telegram.</p></div>`;
+    $('sz').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=p.v.find(x=>x.n==b.dataset.n);draw()};
+    $('add').onclick=()=>{if(!sel){toast('Оберіть розмір');return}addItem({id:p.id+'-'+sel.n,t:p.t,b:p.b,n:sel.n,img:sel.img,size:sel.s,e:sel.e,u:sel.u});closeAll()};
+  };
+  draw();m.classList.add('on');$('ov').classList.add('on');m.querySelector('[data-close]').focus();
 }
-$('grid').onclick=e=>{const c=e.target.closest('.card');if(c&&!e.target.closest('a'))openP(P.find(p=>p.id==c.dataset.id))};
+$('grid').onclick=e=>{const c=e.target.closest('.card');if(c)openP(P.find(p=>p.id==c.dataset.id))};
 $('modal').onclick=e=>{if(e.target.closest('[data-close]'))closeAll()};
 function closeAll(){$('modal').classList.remove('on');$('drawer').classList.remove('on');$('ov').classList.remove('on')}
 $('ov').onclick=closeAll;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
-// calculator
-function calc(){const eur=Math.max(0,+$('cEur').value||0),w=+$('cW').value,q=Math.max(1,Math.round(+$('cQty').value||1));
-  const goods=eur*RATE*q,ship=w*KG*q,fee=goods*FEE;return{goods,ship,fee,tot:goods+ship+fee,q,eur,w}}
-function showCalc(){const r=calc();$('cSum').innerHTML=`<span>Ціна речі (${r.eur.toFixed(2)} € × ${RATE} ₴${r.q>1?' × '+r.q:''})</span><span>${uah(r.goods)}</span>
-  <span>Доставка з Німеччини (~${String(r.w*r.q).replace('.',',')} кг)</span><span>${uah(r.ship)}</span><span>Комісія сервісу ${FEE*100}%</span><span>${uah(r.fee)}</span>
-  <span style="align-self:end">Разом до сплати</span><span class="tot">${uah(r.tot)}</span>`}
-['cEur','cW','cQty'].forEach(i=>$(i).addEventListener('input',showCalc));showCalc();
-$('calc').onsubmit=e=>{e.preventDefault();const link=$('cLink').value.trim();
-  if(!/^https?:\/\/\S+\.\S+/.test(link)){toast('Вставте посилання на товар');$('cLink').focus();return}
-  const r=calc();let host='';try{host=new URL(link).hostname.replace(/^www\d?\./,'')}catch(x){}
-  addItem({id:'l'+Date.now(),t:'Річ за посиланням',b:host,link,g:'tee',c:'#bdbab3',price:Math.round(r.tot/r.q),size:$('cSize').value.trim()||'уточнити',st:'de',qty:r.q});
-  $('cLink').value='';};
-
-// cart
-function addItem(it){const ex=cart.find(x=>x.id===it.id&&x.size===it.size);if(ex)ex.qty+=it.qty||1;else cart.push({...it,qty:it.qty||1});save();toast('Додано в кошик')}
-function save(){store.set('echt-cart',cart);$('cc').textContent=cart.reduce((a,x)=>a+x.qty,0);drawCart()}
-function drawCart(){const tot=cart.reduce((a,x)=>a+x.price*x.qty,0);
-  $('cartBody').innerHTML=cart.length?cart.map((x,i)=>`<div class="line"><div class="mini" style="${bg(x.c)}">${svg(x)}</div>
-    <div><div class="brand">${esc(x.b)}</div><div class="ttl">${esc(x.t)}</div><div class="sizes">Розмір: ${esc(x.size)}${x.link?` · <a href="${esc(x.link)}" target="_blank" rel="noopener">посилання</a>`:''}</div>
+const unitU=x=>x.e!=null?toU(x.e):x.u;
+const lineP=x=>unitU(x)!=null?uah(unitU(x)*x.qty):'за запитом';
+function totals(){const t=cart.reduce((a,x)=>a+(unitU(x)!=null?unitU(x)*x.qty:0),0);return t?uah(t)+(cart.some(x=>unitU(x)==null)?' + речі за запитом':''):'уточнить менеджер'}
+function addItem(it){const ex=cart.find(x=>x.id===it.id);if(ex)ex.qty+=1;else cart.push({...it,qty:1});save();toast('Додано в кошик')}
+function save(){store.set('echt-cart-v2',cart);$('cc').textContent=cart.reduce((a,x)=>a+x.qty,0);drawCart()}
+function drawCart(){const tot=totals();
+  $('cartBody').innerHTML=cart.length?cart.map((x,i)=>`<div class="line"><div class="mini">${pic(x,x.t)}</div>
+    <div><div class="brand">${esc(x.b)}</div><div class="ttl">${esc(x.t)}</div><div class="note">Розмір: ${esc(x.size)}</div>
     <div class="qty"><button data-i="${i}" data-d="-1" aria-label="Менше">−</button><span>${x.qty}</span><button data-i="${i}" data-d="1" aria-label="Більше">+</button></div></div>
-    <div class="price" style="font-size:16px">${uah(x.price*x.qty)}</div></div>`).join('')+
-    `<div style="display:flex;justify-content:space-between;align-items:baseline;margin:16px 0"><b>Разом</b><span class="price" style="font-size:26px">${uah(tot)}</span></div>
-    ${cart.some(x=>x.st==='de')?'<p class="note">Для речей під замовлення доставка за вагою уточнюється менеджером.</p>':''}
+    <div class="price">${lineP(x)}</div></div>`).join('')+
+    `<div style="display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 8px;gap:12px"><span>Разом</span><span class="price serif" style="font-size:24px;white-space:normal;text-align:right">${tot}</span></div>
+    <p class="note">Менеджер підтвердить наявність і суму до сплати.</p>
     <form class="form" id="order"><label>Ім'я та прізвище<input id="oName" required autocomplete="name"></label>
     <label>Телефон<input id="oTel" type="tel" required placeholder="+380" autocomplete="tel"></label>
     <label>Місто й відділення Нової пошти<input id="oNp" required placeholder="Київ, відділення №12"></label>
     <label>Де вам зручно спілкуватись<select id="oMsg"><option>Viber</option><option>Telegram</option><option>Дзвінок</option></select></label>
-    <button class="btn red" type="submit">Оформити замовлення</button>
+    <button class="btn" type="submit" style="margin-top:8px">Оформити замовлення</button>
     <p class="note">Це прототип: замовлення поки нікуди не надсилається, оплата не підключена.</p></form>`
-    :'<p>Кошик порожній.</p><p class="note">Оберіть річ у каталозі або додайте товар за посиланням з німецького сайту.</p>';
+    :'<p style="margin-top:20px">Кошик порожній.</p><p class="note">Оберіть річ у каталозі.</p>';
   const f=$('order');if(f)f.onsubmit=e=>{e.preventDefault();
-    $('cartBody').innerHTML=`<h3>Дякуємо, ${esc($('oName').value.trim())}!</h3><p>Замовлення на ${uah(tot)} прийнято. Менеджер напише вам у ${esc($('oMsg').value)} протягом години, щоб підтвердити розміри й наявність.</p><p class="note">Демонстрація: дані нікуди не надіслано.</p><button class="btn" id="done">Повернутися до покупок</button>`;
-    cart=[];store.set('echt-cart',cart);$('cc').textContent=0;$('done').onclick=closeAll};
+    $('cartBody').innerHTML=`<h2 style="margin-top:20px;font-size:26px">Дякуємо, ${esc($('oName').value.trim())}</h2><p>Замовлення на ${tot} прийнято. Менеджер напише вам у ${esc($('oMsg').value)} протягом години.</p><p class="note">Демонстрація: дані нікуди не надіслано.</p><button class="btn ghost" id="done">Повернутися до покупок</button>`;
+    cart=[];store.set('echt-cart-v2',cart);$('cc').textContent=0;$('done').onclick=closeAll};
 }
 $('cartBody').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=cart[+b.dataset.i];x.qty+= +b.dataset.d;if(x.qty<1)cart.splice(+b.dataset.i,1);save()};
 $('openCart').onclick=()=>{drawCart();$('drawer').classList.add('on');$('ov').classList.add('on');$('closeCart').focus()};
 $('closeCart').onclick=closeAll;
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 render();save();
+
+// Товари з Google-таблиці (аркуш «Опубліковано»), який оновлює кнопка в адмінці
+const API='__API__';
+function refresh(){$('fModels').textContent=P.length;const h=P.find(p=>maxDisc(p)>50)||P[0];if(h)$('heroPic').innerHTML=pic(h.v[0],h.t);
+  const bv=$('brandSel').value;$('brandSel').innerHTML='<option value="">Усі бренди</option>'+[...new Set(P.map(p=>p.b))].sort().map(b=>`<option>${esc(b)}</option>`).join('');$('brandSel').value=bv;render()}
+(async()=>{if(!API.startsWith('https://'))return;try{
+  const j=await(await fetch(API+'?api=catalog',{cache:'no-store'})).json(),N=x=>typeof x==='number'&&isFinite(x)?x:null;let nx=1000;
+  const L=(j.products||[]).map(p=>({id:String(p.id),b:String(p.b||''),t:String(p.t||''),c:String(p.c||''),cat:Array.isArray(p.cat)?p.cat.map(String):[],
+    v:(p.v||[]).filter(v=>v&&v.s).map(v=>{const x={s:String(v.s),e:N(v.e),o:N(v.o),u:N(v.u),n:N(v.n)||++nx};if(typeof v.img==='string'&&v.img.startsWith('https://lh3.googleusercontent.com/'))x.img=v.img;return x})})).filter(p=>p.v.length);
+  if(!L.length)return;P=L;if(N(j.rate))RATE=j.rate;if(N(j.markup)!=null)MARKUP=j.markup/100;refresh()}catch(e){}})();
 }
 </script>
 </body>
